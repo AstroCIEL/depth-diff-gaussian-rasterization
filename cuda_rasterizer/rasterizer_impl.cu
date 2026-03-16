@@ -218,6 +218,7 @@ int CudaRasterizer::Rasterizer::forward(
 	float* out_color,
 	float* out_depth,
 	int* radii,
+	int* n_contrib,
 	bool debug)
 {
 	const float focal_y = height / (2.0f * tan_fovy);
@@ -334,6 +335,12 @@ int CudaRasterizer::Rasterizer::forward(
 		background,
 		out_color,
 		out_depth), debug)
+
+	// Copy n_contrib to external tensor if provided
+	if (n_contrib != nullptr)
+	{
+		CHECK_CUDA(cudaMemcpy(n_contrib, imgState.n_contrib, width * height * sizeof(uint32_t), cudaMemcpyDeviceToDevice), debug)
+	}
 
 	return num_rendered;
 }

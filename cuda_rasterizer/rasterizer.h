@@ -51,6 +51,7 @@ namespace CudaRasterizer
 			float* out_color,
 			float* out_depth,
 			int* radii = nullptr,
+			int* n_contrib = nullptr,
 			bool debug = false);
 
 		static void backward(
